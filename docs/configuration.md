@@ -19,7 +19,7 @@ export default {
 | Grid key | Description |
 | -------- | ----------- |
 | `columns`, `mockupWidth` | Required. Column count and design frame width (px) |
-| `gutter`, `margin` | px (a `gutter` below `1` is a fraction of `gridWidth / columns`) |
+| `gutter`, `margin` | px |
 | `screen` | `theme.screens` key the grid applies from |
 | `maxWidth` | px width where the grid stops scaling (wrap content in `.grid-container`) |
 | `fontScalingMaxWidth` | px width where the fluid root font size stops scaling (defaults to `maxWidth`) |
