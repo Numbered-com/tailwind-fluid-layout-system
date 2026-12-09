@@ -313,6 +313,14 @@ describe("base variables", () => {
 		expect(out).toContain('fill="%23ff0000"');
 	});
 
+	test("each larger grid's guidelines sit in a media block around the pseudo-element", async () => {
+		// Browsers drop a media block nested in `::after` (`&` can't stand for a pseudo-element): only mobile showed.
+		const out = await css([], "{ guidelines: true; }");
+
+		expect(out).toMatch(/@media \(min-width: 48rem\) \{\s*body::after \{/);
+		expect(out).toMatch(/@media \(min-width: 64rem\) \{\s*body::after \{/);
+	});
+
 	test("every Tailwind screen shape becomes the grid's media query", async () => {
 		const out = await css([], "", '@config "./test/screens.config.ts";');
 

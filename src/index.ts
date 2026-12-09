@@ -127,15 +127,18 @@ const guidelines = (
 		visibility: "var(--guidelines-visibility, inherit)",
 	};
 
+	// Each larger grid in a media block around the pseudo-element, not inside it: a nested `&` can't stand for a
+	// pseudo-element, so browsers drop `::after { @media … { & { … } } }` and only the mobile grid showed.
+	const rule: CssInJs = { "&::after": after };
 	for (const grid of Object.values(grids)) {
 		if (grid.screen) {
-			after[parseScreen(screens[grid.screen])] = {
-				background: guideline(grid, color),
+			rule[parseScreen(screens[grid.screen])] = {
+				"&::after": { background: guideline(grid, color) },
 			};
 		}
 	}
 
-	return { [selector]: { "&::after": after } };
+	return { [selector]: rule };
 };
 
 // -----------------------------------------------------o Plugin
